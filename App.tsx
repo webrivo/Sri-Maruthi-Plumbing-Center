@@ -57,6 +57,15 @@ const IMAGES = [
  * COMPONENTS
  */
 
+// Brand Logo Component
+const Logo = () => (
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <path d="M50 5C50 5 15 45 15 65C15 84.33 30.67 100 50 100C69.33 100 85 84.33 85 65C85 45 50 5 50 5Z" fill="#2563EB"/>
+    <path d="M50 35V85" stroke="white" strokeWidth="8" strokeLinecap="round"/>
+    <path d="M25 60H75" stroke="white" strokeWidth="8" strokeLinecap="round"/>
+  </svg>
+);
+
 // 1. Preloader Reveal
 const Preloader = ({ onComplete }: { onComplete: () => void }) => {
   const [shouldRender, setShouldRender] = useState(true);
@@ -78,10 +87,13 @@ const Preloader = ({ onComplete }: { onComplete: () => void }) => {
   return (
     <div className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950 transition-transform duration-1000 ease-in-out ${isHiding ? '-translate-y-full pointer-events-none' : 'translate-y-0'}`}>
       <div className="text-center px-4">
+        <div className="w-24 h-24 mx-auto mb-6 animate-bounce">
+          <Logo />
+        </div>
         <h1 className="text-3xl md:text-6xl font-black text-white tracking-tighter animate-pulse uppercase">
           Sri Maruthi Plumbing Center
         </h1>
-        <div className="mt-4 h-1 w-32 bg-blue-500 mx-auto rounded-full overflow-hidden">
+        <div className="mt-8 h-1 w-32 bg-blue-500 mx-auto rounded-full overflow-hidden">
           <div className="h-full bg-white w-full animate-progress origin-left"></div>
         </div>
       </div>
@@ -109,9 +121,9 @@ const Navbar = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'py-4' : 'py-6'}`}>
       <div className={`mx-auto max-w-7xl px-6 transition-all duration-300 ${scrolled ? 'w-[95%] rounded-full border border-white/20 bg-white/70 backdrop-blur-xl shadow-lg' : 'w-full bg-transparent'} relative z-50`}>
         <div className="flex items-center justify-between h-14">
-          <div className="flex items-center space-x-2">
-            <div className="bg-blue-600 p-2 rounded-lg flex-shrink-0">
-              <Droplets className="w-5 h-5 text-white" />
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 flex-shrink-0">
+              <Logo />
             </div>
             <span className="text-sm md:text-xl font-bold tracking-tight text-slate-900 leading-tight">Sri Maruthi Plumbing Center</span>
           </div>
